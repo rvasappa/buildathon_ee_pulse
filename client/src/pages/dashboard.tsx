@@ -79,7 +79,7 @@ export default function Dashboard() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-white dark:text-white light:text-gray-900">
-                  Pulse Dashboard
+                  Employee Engagement Pulse Dashboard
                 </h1>
                 <p className="text-gray-300 dark:text-gray-300 light:text-gray-600 text-sm">
                   Employee Engagement Analytics
