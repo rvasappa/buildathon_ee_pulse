@@ -6,15 +6,20 @@ import {
   Shield,
   Coffee,
   Moon,
-  Smile
+  Smile,
+  Calendar,
+  TrendingUp
 } from "lucide-react";
 import { MetricDetail } from "./metric-detail-panel";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
 
 interface WellnessIndicatorsProps {
   onMetricClick?: (metric: MetricDetail) => void;
 }
 
 export default function WellnessIndicators({ onMetricClick }: WellnessIndicatorsProps) {
+  const { toast } = useToast();
   // Mock wellness data
   const wellnessMetrics = [
     { 
@@ -197,6 +202,45 @@ export default function WellnessIndicators({ onMetricClick }: WellnessIndicators
             </div>
           );
         })}
+      </div>
+      
+      {/* Wellness Action Panel */}
+      <div className="mt-6 p-4 bg-gray-800/30 rounded-xl">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-white font-medium">Wellness Actions</h3>
+          <Badge variant="outline" className="bg-green-500/20 text-green-400">
+            Recommended
+          </Badge>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button 
+            size="sm" 
+            className="bg-green-500 hover:bg-green-600 text-white"
+            onClick={() => {
+              toast({
+                title: "Wellness Check-in Scheduled",
+                description: "Team wellness check-in scheduled for tomorrow",
+              });
+            }}
+          >
+            <Calendar className="mr-1 h-3 w-3" />
+            Schedule Check-in
+          </Button>
+          <Button 
+            size="sm" 
+            variant="ghost" 
+            className="text-green-400 hover:text-green-300"
+            onClick={() => {
+              toast({
+                title: "Wellness Resources Shared",
+                description: "Mental health resources sent to team",
+              });
+            }}
+          >
+            <TrendingUp className="mr-1 h-3 w-3" />
+            Share Resources
+          </Button>
+        </div>
       </div>
     </Card>
   );

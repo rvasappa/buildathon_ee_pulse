@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Insight } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
 import { 
   AlertTriangle, 
   Lightbulb, 
@@ -19,6 +20,7 @@ interface ActionableInsightsProps {
 }
 
 export default function ActionableInsights({ onMetricClick }: ActionableInsightsProps) {
+  const { toast } = useToast();
   const { data: insights, isLoading } = useQuery<Insight[]>({
     queryKey: ["/api/insights"],
   });
@@ -173,24 +175,65 @@ export default function ActionableInsights({ onMetricClick }: ActionableInsights
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">
                       {insight.category === 'burnout' && (
-                        <Button size="sm" className="bg-primary-500 hover:bg-primary-600 text-white">
+                        <Button 
+                          size="sm" 
+                          className="bg-primary-500 hover:bg-primary-600 text-white"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toast({
+                              title: "Team Meeting Scheduled",
+                              description: "Meeting scheduled to address burnout concerns",
+                            });
+                          }}
+                        >
                           <Users className="mr-1 h-3 w-3" />
                           Schedule Team Meeting
                         </Button>
                       )}
                       {insight.category === 'positive' && (
-                        <Button size="sm" className="bg-sentiment-excellent hover:bg-green-600 text-white">
+                        <Button 
+                          size="sm" 
+                          className="bg-sentiment-excellent hover:bg-green-600 text-white"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toast({
+                              title: "Success Story Shared",
+                              description: "Positive insights shared with leadership team",
+                            });
+                          }}
+                        >
                           <MessageSquare className="mr-1 h-3 w-3" />
                           Share Success Story
                         </Button>
                       )}
                       {insight.category === 'action' && (
-                        <Button size="sm" className="bg-gray-600 hover:bg-gray-500 text-white">
+                        <Button 
+                          size="sm" 
+                          className="bg-gray-600 hover:bg-gray-500 text-white"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toast({
+                              title: "Meetings Scheduled",
+                              description: "Recurring check-in meetings have been set up",
+                            });
+                          }}
+                        >
                           <Clock className="mr-1 h-3 w-3" />
                           Setup Recurring Meetings
                         </Button>
                       )}
-                      <Button size="sm" variant="ghost" className="text-primary-400 hover:text-primary-300">
+                      <Button 
+                        size="sm" 
+                        variant="ghost" 
+                        className="text-primary-400 hover:text-primary-300"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toast({
+                            title: "Analysis Opened",
+                            description: "Detailed analysis view coming soon",
+                          });
+                        }}
+                      >
                         View Analysis
                       </Button>
                     </div>

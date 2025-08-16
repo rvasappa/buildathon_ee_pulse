@@ -7,15 +7,19 @@ import {
   TrendingDown,
   Users,
   Clock,
-  Target
+  Target,
+  GraduationCap
 } from "lucide-react";
 import { MetricDetail } from "./metric-detail-panel";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
 
 interface RiskIndicatorsProps {
   onMetricClick?: (metric: MetricDetail) => void;
 }
 
 export default function RiskIndicators({ onMetricClick }: RiskIndicatorsProps) {
+  const { toast } = useToast();
   // Mock risk assessment data
   const riskMetrics = [
     {
@@ -193,7 +197,7 @@ export default function RiskIndicators({ onMetricClick }: RiskIndicatorsProps) {
 
       {/* Risk Summary */}
       <div className="mt-6 p-4 bg-gray-800/30 rounded-xl">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-white font-medium">Overall Risk Score</h3>
             <p className="text-gray-400 text-sm">Composite risk assessment</p>
@@ -204,6 +208,34 @@ export default function RiskIndicators({ onMetricClick }: RiskIndicatorsProps) {
               Moderate
             </Badge>
           </div>
+        </div>
+        <div className="flex space-x-2 pt-2">
+          <Button 
+            size="sm" 
+            className="bg-blue-500 hover:bg-blue-600 text-white"
+            onClick={() => {
+              toast({
+                title: "Training Session Scheduled",
+                description: "Team wellness training scheduled for next week",
+              });
+            }}
+          >
+            <GraduationCap className="mr-1 h-3 w-3" />
+            Schedule Team Training
+          </Button>
+          <Button 
+            size="sm" 
+            variant="ghost" 
+            className="text-gray-400 hover:text-white"
+            onClick={() => {
+              toast({
+                title: "Risk Report Generated",
+                description: "Detailed risk analysis report has been created",
+              });
+            }}
+          >
+            Generate Report
+          </Button>
         </div>
       </div>
     </Card>

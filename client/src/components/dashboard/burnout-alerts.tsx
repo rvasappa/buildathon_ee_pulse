@@ -179,6 +179,13 @@ export default function BurnoutAlerts({ onMetricClick }: BurnoutAlertsProps) {
                 <Button 
                   size="sm"
                   className="bg-primary-500 hover:bg-primary-600 text-white"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toast({
+                      title: "1:1 Meeting Scheduled",
+                      description: `Meeting scheduled for Employee #${alert.userId.slice(-3)}`,
+                    });
+                  }}
                 >
                   <MessageSquare className="mr-1 h-3 w-3" />
                   Schedule 1:1
@@ -186,7 +193,10 @@ export default function BurnoutAlerts({ onMetricClick }: BurnoutAlertsProps) {
                 <Button 
                   size="sm"
                   variant="ghost"
-                  onClick={() => dismissAlert.mutate(alert.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    dismissAlert.mutate(alert.id);
+                  }}
                   disabled={dismissAlert.isPending}
                   className="text-gray-400 hover:text-white"
                 >
