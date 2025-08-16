@@ -8,6 +8,11 @@ import SentimentTrends from "@/components/dashboard/sentiment-trends";
 import BurnoutAlerts from "@/components/dashboard/burnout-alerts";
 import SlackChannels from "@/components/dashboard/slack-channels";
 import ActionableInsights from "@/components/dashboard/actionable-insights";
+import EngagementIndicators from "@/components/dashboard/engagement-indicators";
+import WellnessIndicators from "@/components/dashboard/wellness-indicators";
+import RiskIndicators from "@/components/dashboard/risk-indicators";
+import ProductivityMetrics from "@/components/dashboard/productivity-metrics";
+import RealTimeStatus from "@/components/dashboard/real-time-status";
 
 export default function Dashboard() {
   const { theme, setTheme } = useTheme();
@@ -100,9 +105,15 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        {/* Real-time Status Bar */}
+        <RealTimeStatus />
+        
         {/* Overview Metrics */}
         <OverviewMetrics />
+
+        {/* Enhanced Engagement Indicators */}
+        <EngagementIndicators />
 
         {/* Team Pulse Heatmap */}
         <TeamPulseHeatmap />
@@ -114,6 +125,15 @@ export default function Dashboard() {
           {/* Burnout Alerts */}
           <BurnoutAlerts />
         </div>
+
+        {/* Wellness and Risk Indicators */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          <WellnessIndicators />
+          <RiskIndicators />
+        </div>
+
+        {/* Productivity Metrics */}
+        <ProductivityMetrics />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Slack Channels */}

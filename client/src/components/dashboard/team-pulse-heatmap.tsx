@@ -87,31 +87,29 @@ export default function TeamPulseHeatmap() {
         ))}
         <div className="text-center text-gray-400 text-sm font-medium py-2">Avg</div>
 
-        {heatmapData.map((team) => (
-          <>
-            <div key={`${team.teamId}-label`} className="text-white font-medium py-3 px-2 text-sm">
-              {team.teamName}
-            </div>
-            {weekDays.map((date, dayIndex) => {
-              const score = team.dailyScores[date] || 50;
-              return (
-                <div
-                  key={`${team.teamId}-${dayIndex}`}
-                  className={`heatmap-cell ${getSentimentColor(score)} rounded-lg p-3 cursor-pointer transition-all duration-300 hover:scale-110 hover:z-10`}
-                  title={`${team.teamName} - ${getDayOfWeek(dayIndex)}: ${score}% sentiment`}
-                >
-                  <div className="text-white text-xs font-bold">{score}%</div>
-                </div>
-              );
-            })}
-            <div
-              key={`${team.teamId}-avg`}
-              className={`heatmap-cell ${getSentimentColor(team.weeklyAverage)} rounded-lg p-3 font-bold`}
-            >
-              <div className="text-white text-xs font-bold">{team.weeklyAverage}%</div>
-            </div>
-          </>
-        ))}
+        {heatmapData.map((team) => [
+          <div key={`${team.teamId}-label`} className="text-white font-medium py-3 px-2 text-sm">
+            {team.teamName}
+          </div>,
+          ...weekDays.map((date, dayIndex) => {
+            const score = team.dailyScores[date] || 50;
+            return (
+              <div
+                key={`${team.teamId}-${dayIndex}`}
+                className={`heatmap-cell ${getSentimentColor(score)} rounded-lg p-3 cursor-pointer transition-all duration-300 hover:scale-110 hover:z-10`}
+                title={`${team.teamName} - ${getDayOfWeek(dayIndex)}: ${score}% sentiment`}
+              >
+                <div className="text-white text-xs font-bold">{score}%</div>
+              </div>
+            );
+          }),
+          <div
+            key={`${team.teamId}-avg`}
+            className={`heatmap-cell ${getSentimentColor(team.weeklyAverage)} rounded-lg p-3 font-bold`}
+          >
+            <div className="text-white text-xs font-bold">{team.weeklyAverage}%</div>
+          </div>
+        ])}
       </div>
     </section>
   );

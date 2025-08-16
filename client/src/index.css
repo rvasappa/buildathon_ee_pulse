@@ -169,6 +169,23 @@
     animation: pulse 3s infinite;
   }
 
+  .animate-bounce-slow {
+    animation: bounce 3s infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+    to {
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+  }
+
   .gradient-sentiment {
     background: linear-gradient(135deg, var(--sentiment-excellent) 0%, var(--sentiment-good) 25%, var(--sentiment-neutral) 50%, var(--sentiment-poor) 75%, var(--sentiment-critical) 100%);
   }
@@ -249,5 +266,26 @@
 
   .bg-purple-500 {
     background-color: var(--purple-500);
+  }
+
+  /* Enhanced mobile responsive utilities */
+  .mobile-hide {
+    @apply hidden sm:block;
+  }
+
+  .mobile-show {
+    @apply block sm:hidden;
+  }
+
+  .mobile-grid {
+    @apply grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  .scale-102 {
+    transform: scale(1.02);
+  }
+
+  .scale-103 {
+    transform: scale(1.03);
   }
 }
