@@ -8,8 +8,13 @@ import {
   Shield,
   Zap
 } from "lucide-react";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function RealTimeStatus() {
+interface RealTimeStatusProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function RealTimeStatus({ onMetricClick }: RealTimeStatusProps) {
   // Mock real-time status data
   const statusItems = [
     {
@@ -94,7 +99,44 @@ export default function RealTimeStatus() {
           return (
             <div
               key={index}
-              className="bg-gray-800/30 rounded-xl p-3 hover:bg-gray-800/50 transition-colors"
+              className="bg-gray-800/30 rounded-xl p-3 hover:bg-gray-800/50 transition-colors cursor-pointer"
+              onClick={() => onMetricClick && onMetricClick({
+                id: `status-${index}`,
+                category: 'System Status',
+                title: item.label,
+                value: item.status === 'online' || item.status === 'active' || item.status === 'excellent' || item.status === 'secure' ? 100 : 
+                       item.status === 'syncing' ? 85 : 50,
+                suffix: item.value.includes('%') ? '%' : '',
+                description: `Real-time ${item.label.toLowerCase()} monitoring`,
+                trend: 'up' as const,
+                trendValue: 2,
+                color: item.color,
+                bgColor: item.bgColor,
+                icon: item.icon,
+                details: {
+                  historicalData: [
+                    { date: '10:00', value: 98 },
+                    { date: '10:30', value: 99 },
+                    { date: '11:00', value: 100 }
+                  ],
+                  breakdown: [
+                    { label: 'Uptime', value: 99.9, color: 'bg-green-500' },
+                    { label: 'Performance', value: 98.5, color: 'bg-blue-500' },
+                    { label: 'Reliability', value: 99.2, color: 'bg-purple-500' }
+                  ],
+                  insights: [
+                    `${item.label} is currently ${item.status}`,
+                    'System performance is optimal'
+                  ],
+                  recommendations: [
+                    'Continue monitoring system health',
+                    'Maintain current infrastructure'
+                  ],
+                  affectedTeams: ['All Teams'],
+                  timeRange: 'Live data',
+                  lastUpdated: 'Real-time'
+                }
+              })}
             >
               <div className="flex items-center justify-between mb-2">
                 <div className={`${item.bgColor} p-1.5 rounded-lg`}>

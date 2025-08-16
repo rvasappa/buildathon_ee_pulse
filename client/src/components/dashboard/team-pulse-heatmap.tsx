@@ -1,8 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { HeatmapData } from "@shared/schema";
+import { MetricDetail } from "./metric-detail-panel";
+import { Users } from "lucide-react";
 
-export default function TeamPulseHeatmap() {
+interface TeamPulseHeatmapProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function TeamPulseHeatmap({ onMetricClick }: TeamPulseHeatmapProps) {
   const { data: heatmapData, isLoading } = useQuery<HeatmapData[]>({
     queryKey: ["/api/dashboard/heatmap"],
   });
@@ -98,6 +104,41 @@ export default function TeamPulseHeatmap() {
                 key={`${team.teamId}-${dayIndex}`}
                 className={`heatmap-cell ${getSentimentColor(score)} rounded-lg p-3 cursor-pointer transition-all duration-300 hover:scale-110 hover:z-10`}
                 title={`${team.teamName} - ${getDayOfWeek(dayIndex)}: ${score}% sentiment`}
+                onClick={() => onMetricClick && onMetricClick({
+                  id: `team-${team.teamId}-${dayIndex}`,
+                  category: 'Team Pulse',
+                  title: `${team.teamName} - ${getDayOfWeek(dayIndex)}`,
+                  value: score,
+                  suffix: '%',
+                  description: `Sentiment analysis for ${team.teamName} on ${getDayOfWeek(dayIndex)}`,
+                  trend: score >= 60 ? 'up' : 'down',
+                  trendValue: Math.floor(Math.random() * 10),
+                  color: score >= 80 ? 'text-sentiment-excellent' : score >= 60 ? 'text-sentiment-good' : 'text-sentiment-poor',
+                  bgColor: score >= 80 ? 'bg-sentiment-excellent/20' : score >= 60 ? 'bg-sentiment-good/20' : 'bg-sentiment-poor/20',
+                  icon: Users,
+                  details: {
+                    historicalData: [
+                      { date: 'Yesterday', value: Math.max(20, score - 5) },
+                      { date: 'Today', value: score }
+                    ],
+                    breakdown: [
+                      { label: 'Morning', value: score + 5, color: 'bg-blue-500' },
+                      { label: 'Afternoon', value: score, color: 'bg-green-500' },
+                      { label: 'Evening', value: score - 3, color: 'bg-purple-500' }
+                    ],
+                    insights: [
+                      `${team.teamName} sentiment is ${score >= 70 ? 'positive' : score >= 50 ? 'neutral' : 'concerning'}`,
+                      `Daily average is ${team.weeklyAverage}%`
+                    ],
+                    recommendations: [
+                      score < 50 ? 'Immediate attention needed' : 'Continue monitoring',
+                      'Schedule team check-in if needed'
+                    ],
+                    affectedTeams: [team.teamName],
+                    timeRange: getDayOfWeek(dayIndex),
+                    lastUpdated: 'Today, 2:30 PM'
+                  }
+                })}
               >
                 <div className="text-white text-xs font-bold">{score}%</div>
               </div>

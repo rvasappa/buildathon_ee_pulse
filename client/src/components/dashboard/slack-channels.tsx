@@ -2,10 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SlackChannel } from "@shared/schema";
-import { Plus } from "lucide-react";
+import { Plus, Hash } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function SlackChannels() {
+interface SlackChannelsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function SlackChannels({ onMetricClick }: SlackChannelsProps) {
   const { data: channels, isLoading } = useQuery<SlackChannel[]>({
     queryKey: ["/api/slack/channels"],
   });
@@ -79,7 +84,43 @@ export default function SlackChannels() {
             return (
               <div
                 key={channel.id}
-                className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800 transition-colors"
+                className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg hover:bg-gray-800 transition-colors cursor-pointer"
+                onClick={() => onMetricClick && onMetricClick({
+                  id: `channel-${channel.id}`,
+                  category: 'Slack Channel',
+                  title: `#${channel.name}`,
+                  value: score,
+                  suffix: '%',
+                  description: `Sentiment analysis for ${channel.name} Slack channel`,
+                  trend: score >= 70 ? 'up' : 'down',
+                  trendValue: Math.floor(Math.random() * 10) + 2,
+                  color: getSentimentColor(score).replace('text-', ''),
+                  bgColor: getSentimentDot(score).replace('bg-', '') + '/20',
+                  icon: Hash,
+                  details: {
+                    historicalData: [
+                      { date: 'Week 1', value: Math.max(30, score - 8) },
+                      { date: 'Week 2', value: Math.max(30, score - 3) },
+                      { date: 'Week 3', value: score }
+                    ],
+                    breakdown: [
+                      { label: 'Positive Messages', value: Math.floor(score * 0.6), color: 'bg-green-500' },
+                      { label: 'Neutral Messages', value: Math.floor(score * 0.3), color: 'bg-yellow-500' },
+                      { label: 'Negative Messages', value: Math.floor(score * 0.1), color: 'bg-red-500' }
+                    ],
+                    insights: [
+                      `Channel sentiment is ${score >= 70 ? 'positive' : score >= 50 ? 'neutral' : 'concerning'}`,
+                      channel.isActive ? 'Channel is actively monitored' : 'Channel monitoring is paused'
+                    ],
+                    recommendations: [
+                      score < 50 ? 'Consider team engagement initiatives' : 'Maintain current communication patterns',
+                      channel.isActive ? 'Continue regular monitoring' : 'Consider reactivating monitoring'
+                    ],
+                    affectedTeams: [channel.name.charAt(0).toUpperCase() + channel.name.slice(1)],
+                    timeRange: 'Last 7 days',
+                    lastUpdated: 'Today, 2:30 PM'
+                  }
+                })}
               >
                 <div className="flex items-center space-x-3">
                   <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">

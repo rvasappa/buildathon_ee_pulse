@@ -8,8 +8,13 @@ import {
   CheckCircle,
   Calendar
 } from "lucide-react";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function ProductivityMetrics() {
+interface ProductivityMetricsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function ProductivityMetrics({ onMetricClick }: ProductivityMetricsProps) {
   // Mock productivity data
   const productivityData = {
     teamVelocity: 87,
@@ -144,7 +149,43 @@ export default function ProductivityMetrics() {
           return (
             <div
               key={index}
-              className="bg-gray-800/30 rounded-xl p-4 hover:bg-gray-800/50 transition-all duration-300"
+              className="bg-gray-800/30 rounded-xl p-4 hover:bg-gray-800/50 transition-all duration-300 cursor-pointer"
+              onClick={() => onMetricClick && onMetricClick({
+                id: `productivity-${index}`,
+                category: 'Productivity',
+                title: metric.name,
+                value: metric.value,
+                suffix: '%',
+                description: metric.description,
+                trend: metric.trend.includes('+') ? 'up' : 'down',
+                trendValue: parseInt(metric.trend.replace(/[^0-9]/g, '')) || 0,
+                color: metric.color,
+                bgColor: metric.bgColor,
+                icon: metric.icon,
+                details: {
+                  historicalData: [
+                    { date: 'Jan', value: Math.max(30, metric.value - 8) },
+                    { date: 'Feb', value: Math.max(30, metric.value - 4) },
+                    { date: 'Mar', value: metric.value }
+                  ],
+                  breakdown: [
+                    { label: 'This Week', value: metric.value + 2, color: 'bg-green-500' },
+                    { label: 'Last Week', value: metric.value, color: 'bg-blue-500' },
+                    { label: 'Two Weeks Ago', value: metric.value - 4, color: 'bg-gray-500' }
+                  ],
+                  insights: [
+                    `${metric.name} is performing at ${metric.value}%`,
+                    `Trending ${metric.trend.includes('+') ? 'upward' : 'downward'} by ${metric.trend}`
+                  ],
+                  recommendations: [
+                    metric.value >= 85 ? 'Maintain current excellence' : 'Focus on improvement strategies',
+                    'Continue tracking key performance indicators'
+                  ],
+                  affectedTeams: ['Engineering', 'Product', 'Design'],
+                  timeRange: 'Last 30 days',
+                  lastUpdated: 'Today, 2:30 PM'
+                }
+              })}
             >
               <div className="flex items-center justify-between mb-4">
                 <div className={`${metric.bgColor} p-2 rounded-lg`}>

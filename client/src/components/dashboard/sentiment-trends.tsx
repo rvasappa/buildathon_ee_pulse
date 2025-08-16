@@ -3,8 +3,13 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SentimentRecord } from "@shared/schema";
 import { TrendingUp, ExpandIcon } from "lucide-react";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function SentimentTrends() {
+interface SentimentTrendsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function SentimentTrends({ onMetricClick }: SentimentTrendsProps) {
   const { data: records, isLoading } = useQuery<SentimentRecord[]>({
     queryKey: ["/api/sentiment/records"],
   });
@@ -63,7 +68,42 @@ export default function SentimentTrends() {
     <Card className="glass-dark rounded-2xl p-8 border-0">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-white">Weekly Sentiment Trends</h2>
-        <Button variant="ghost" className="text-primary-400 hover:text-primary-300 text-sm">
+        <Button 
+          variant="ghost" 
+          className="text-primary-400 hover:text-primary-300 text-sm"
+          onClick={() => onMetricClick && onMetricClick({
+            id: 'sentiment-trends',
+            category: 'Analytics',
+            title: 'Weekly Sentiment Trends',
+            value: currentTrend,
+            suffix: '%',
+            description: 'Sentiment analysis trends over the past week',
+            trend: trendChange >= 0 ? 'up' : 'down',
+            trendValue: Math.abs(trendChange),
+            color: 'text-primary-400',
+            bgColor: 'bg-primary-500/20',
+            icon: TrendingUp,
+            details: {
+              historicalData: trendData.map(day => ({ date: day.day, value: day.sentiment })),
+              breakdown: [
+                { label: 'Positive Trends', value: 65, color: 'bg-green-500' },
+                { label: 'Neutral Trends', value: 25, color: 'bg-yellow-500' },
+                { label: 'Negative Trends', value: 10, color: 'bg-red-500' }
+              ],
+              insights: [
+                `Current sentiment is ${currentTrend}%`,
+                `${trendChange >= 0 ? 'Positive' : 'Negative'} trend of ${Math.abs(trendChange)}% this week`
+              ],
+              recommendations: [
+                trendChange >= 0 ? 'Maintain current strategies' : 'Investigate sentiment decline',
+                'Continue regular sentiment monitoring'
+              ],
+              affectedTeams: ['All Teams'],
+              timeRange: 'Last 7 days',
+              lastUpdated: 'Today, 2:30 PM'
+            }
+          })}
+        >
           <ExpandIcon className="mr-1 h-4 w-4" />
           View Details
         </Button>

@@ -8,8 +8,13 @@ import {
   Moon,
   Smile
 } from "lucide-react";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function WellnessIndicators() {
+interface WellnessIndicatorsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function WellnessIndicators({ onMetricClick }: WellnessIndicatorsProps) {
   // Mock wellness data
   const wellnessMetrics = [
     { 
@@ -135,7 +140,43 @@ export default function WellnessIndicators() {
           return (
             <div
               key={index}
-              className="bg-gray-800/30 rounded-xl p-4 hover:bg-gray-800/50 transition-colors"
+              className="bg-gray-800/30 rounded-xl p-4 hover:bg-gray-800/50 transition-colors cursor-pointer"
+              onClick={() => onMetricClick && onMetricClick({
+                id: `wellness-${index}`,
+                category: 'Wellness',
+                title: metric.name,
+                value: metric.value,
+                suffix: '%',
+                description: metric.description,
+                trend: metric.value >= 75 ? 'up' : metric.value >= 50 ? 'stable' : 'down',
+                trendValue: Math.floor(Math.random() * 10) + 1,
+                color: metric.color,
+                bgColor: metric.bgColor,
+                icon: metric.icon,
+                details: {
+                  historicalData: [
+                    { date: 'Jan', value: Math.max(20, metric.value - 5) },
+                    { date: 'Feb', value: Math.max(20, metric.value - 2) },
+                    { date: 'Mar', value: metric.value }
+                  ],
+                  breakdown: [
+                    { label: 'Current Week', value: metric.value + 5, color: 'bg-green-500' },
+                    { label: 'Last Week', value: metric.value, color: 'bg-blue-500' },
+                    { label: 'Two Weeks Ago', value: metric.value - 3, color: 'bg-gray-500' }
+                  ],
+                  insights: [
+                    `${metric.name} is currently at ${metric.value}%`,
+                    metric.value >= 75 ? 'Performance is excellent' : metric.value >= 50 ? 'Performance is acceptable' : 'Needs attention'
+                  ],
+                  recommendations: [
+                    metric.value < 60 ? 'Implement wellness improvement programs' : 'Maintain current wellness initiatives',
+                    'Regular check-ins with affected team members'
+                  ],
+                  affectedTeams: ['Engineering', 'Design', 'Sales'],
+                  timeRange: 'Last 30 days',
+                  lastUpdated: 'Today, 2:30 PM'
+                }
+              })}
             >
               <div className="flex items-center justify-between mb-4">
                 <div className={`${metric.bgColor} p-2 rounded-lg`}>

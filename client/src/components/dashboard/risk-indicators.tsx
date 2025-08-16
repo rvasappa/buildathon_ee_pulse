@@ -9,8 +9,13 @@ import {
   Clock,
   Target
 } from "lucide-react";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function RiskIndicators() {
+interface RiskIndicatorsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function RiskIndicators({ onMetricClick }: RiskIndicatorsProps) {
   // Mock risk assessment data
   const riskMetrics = [
     {
@@ -114,7 +119,43 @@ export default function RiskIndicators() {
           return (
             <div
               key={index}
-              className="bg-gray-800/30 rounded-xl p-4 hover:scale-102 transition-transform border border-gray-700"
+              className="bg-gray-800/30 rounded-xl p-4 hover:scale-102 transition-transform border border-gray-700 cursor-pointer"
+              onClick={() => onMetricClick && onMetricClick({
+                id: `risk-${index}`,
+                category: 'Risk Assessment',
+                title: risk.category,
+                value: risk.percentage,
+                suffix: '%',
+                description: risk.description,
+                trend: risk.trend as 'up' | 'down' | 'stable',
+                trendValue: Math.floor(Math.random() * 8) + 1,
+                color: risk.color,
+                bgColor: risk.bgColor,
+                icon: risk.icon,
+                details: {
+                  historicalData: [
+                    { date: 'Jan', value: Math.max(5, risk.percentage - 3) },
+                    { date: 'Feb', value: Math.max(5, risk.percentage - 1) },
+                    { date: 'Mar', value: risk.percentage }
+                  ],
+                  breakdown: [
+                    { label: 'High Risk', value: Math.floor(risk.percentage * 0.3), color: 'bg-red-500' },
+                    { label: 'Medium Risk', value: Math.floor(risk.percentage * 0.4), color: 'bg-yellow-500' },
+                    { label: 'Low Risk', value: Math.floor(risk.percentage * 0.3), color: 'bg-green-500' }
+                  ],
+                  insights: [
+                    `${risk.category} risk level is ${risk.level.toLowerCase()}`,
+                    `${risk.affected} team members are currently affected`
+                  ],
+                  recommendations: [
+                    risk.level === 'High' ? 'Immediate action required' : 'Continue monitoring',
+                    'Implement targeted intervention programs'
+                  ],
+                  affectedTeams: ['Engineering', 'Sales', 'Support'],
+                  timeRange: 'Last 30 days',
+                  lastUpdated: 'Today, 2:30 PM'
+                }
+              })}
             >
               <div className="flex items-center justify-between mb-3">
                 <div className={`${risk.bgColor} p-2 rounded-lg`}>

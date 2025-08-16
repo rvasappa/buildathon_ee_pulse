@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { Moon, Sun, ChartLine, Settings, Cog } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MetricDetailPanel, { MetricDetail } from "@/components/dashboard/metric-detail-panel";
 import OverviewMetrics from "@/components/dashboard/overview-metrics";
 import TeamPulseHeatmap from "@/components/dashboard/team-pulse-heatmap";
 import SentimentTrends from "@/components/dashboard/sentiment-trends";
@@ -16,6 +17,15 @@ import RealTimeStatus from "@/components/dashboard/real-time-status";
 
 export default function Dashboard() {
   const { theme, setTheme } = useTheme();
+  const [selectedMetric, setSelectedMetric] = useState<MetricDetail | null>(null);
+
+  const handleMetricClick = (metric: MetricDetail) => {
+    setSelectedMetric(metric);
+  };
+
+  const handleCloseDetail = () => {
+    setSelectedMetric(null);
+  };
 
   // WebSocket connection for real-time updates
   useEffect(() => {
@@ -105,43 +115,58 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
-        {/* Real-time Status Bar */}
-        <RealTimeStatus />
+      <main className="max-w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div className="flex gap-6">
+          {/* Main Dashboard Content */}
+          <div className="flex-1 space-y-6 sm:space-y-8">
+            {/* Real-time Status Bar */}
+            <RealTimeStatus onMetricClick={handleMetricClick} />
         
-        {/* Overview Metrics */}
-        <OverviewMetrics />
+            {/* Overview Metrics */}
+            <OverviewMetrics onMetricClick={handleMetricClick} />
 
-        {/* Enhanced Engagement Indicators */}
-        <EngagementIndicators />
+            {/* Enhanced Engagement Indicators */}
+            <EngagementIndicators onMetricClick={handleMetricClick} />
 
-        {/* Team Pulse Heatmap */}
-        <TeamPulseHeatmap />
+            {/* Team Pulse Heatmap */}
+            <TeamPulseHeatmap onMetricClick={handleMetricClick} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Sentiment Trends */}
-          <SentimentTrends />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Sentiment Trends */}
+              <SentimentTrends onMetricClick={handleMetricClick} />
 
-          {/* Burnout Alerts */}
-          <BurnoutAlerts />
-        </div>
+              {/* Burnout Alerts */}
+              <BurnoutAlerts onMetricClick={handleMetricClick} />
+            </div>
 
-        {/* Wellness and Risk Indicators */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-          <WellnessIndicators />
-          <RiskIndicators />
-        </div>
+            {/* Wellness and Risk Indicators */}
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+              <WellnessIndicators onMetricClick={handleMetricClick} />
+              <RiskIndicators onMetricClick={handleMetricClick} />
+            </div>
 
-        {/* Productivity Metrics */}
-        <ProductivityMetrics />
+            {/* Productivity Metrics */}
+            <ProductivityMetrics onMetricClick={handleMetricClick} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Slack Channels */}
-          <SlackChannels />
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Slack Channels */}
+              <SlackChannels onMetricClick={handleMetricClick} />
 
-          {/* Actionable Insights */}
-          <div className="lg:col-span-2">
-            <ActionableInsights />
+              {/* Actionable Insights */}
+              <div className="lg:col-span-2">
+                <ActionableInsights onMetricClick={handleMetricClick} />
+              </div>
+            </div>
+          </div>
+
+          {/* Detail Panel */}
+          <div className="w-96 flex-shrink-0">
+            <div className="sticky top-24">
+              <MetricDetailPanel 
+                metric={selectedMetric} 
+                onClose={handleCloseDetail} 
+              />
+            </div>
           </div>
         </div>
       </main>

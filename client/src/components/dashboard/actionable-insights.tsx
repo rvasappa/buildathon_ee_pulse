@@ -12,8 +12,13 @@ import {
   TrendingUp,
   Target
 } from "lucide-react";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function ActionableInsights() {
+interface ActionableInsightsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function ActionableInsights({ onMetricClick }: ActionableInsightsProps) {
   const { data: insights, isLoading } = useQuery<Insight[]>({
     queryKey: ["/api/insights"],
   });
@@ -109,7 +114,45 @@ export default function ActionableInsights() {
           return (
             <div
               key={insight.id}
-              className="border border-gray-700 rounded-xl p-4 hover:border-primary-500/50 transition-colors"
+              className="border border-gray-700 rounded-xl p-4 hover:border-primary-500/50 transition-colors cursor-pointer"
+              onClick={() => onMetricClick && onMetricClick({
+                id: `insight-${insight.id}`,
+                category: 'AI Insight',
+                title: insight.title,
+                value: insight.priority === 'high' ? 85 : insight.priority === 'medium' ? 60 : 40,
+                suffix: '%',
+                description: insight.description,
+                trend: insight.category === 'positive' ? 'up' : insight.category === 'burnout' ? 'down' : 'stable',
+                trendValue: Math.floor(Math.random() * 12) + 3,
+                color: getInsightColor(insight.priority).replace('text-', ''),
+                bgColor: getInsightBackground(insight.category).replace('bg-', ''),
+                icon: getInsightIcon(insight.category),
+                details: {
+                  historicalData: [
+                    { date: '7 days ago', value: 45 },
+                    { date: '3 days ago', value: 60 },
+                    { date: 'Today', value: insight.priority === 'high' ? 85 : insight.priority === 'medium' ? 60 : 40 }
+                  ],
+                  breakdown: [
+                    { label: 'Data Confidence', value: 90, color: 'bg-blue-500' },
+                    { label: 'Impact Assessment', value: insight.priority === 'high' ? 85 : 60, color: 'bg-green-500' },
+                    { label: 'Actionability Score', value: 75, color: 'bg-purple-500' }
+                  ],
+                  insights: [
+                    `AI-generated insight with ${insight.priority} priority`,
+                    `Category: ${insight.category}`,
+                    `Generated from recent sentiment patterns`
+                  ],
+                  recommendations: [
+                    insight.category === 'burnout' ? 'Schedule immediate team interventions' : 'Monitor situation closely',
+                    insight.category === 'positive' ? 'Amplify successful practices' : 'Implement suggested improvements',
+                    'Review insight effectiveness in 1 week'
+                  ],
+                  affectedTeams: insight.category === 'burnout' ? ['High Risk Teams'] : ['All Teams'],
+                  timeRange: `Generated ${new Date(insight.createdAt).toLocaleDateString()}`,
+                  lastUpdated: 'AI Analysis Engine'
+                }
+              })}
             >
               <div className="flex items-start space-x-4">
                 <div className={`${getInsightBackground(insight.category)} p-2 rounded-lg`}>

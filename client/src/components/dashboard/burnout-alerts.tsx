@@ -3,11 +3,16 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BurnoutAlert } from "@shared/schema";
-import { Calendar, User, MessageSquare } from "lucide-react";
+import { Calendar, User, MessageSquare, AlertTriangle } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function BurnoutAlerts() {
+interface BurnoutAlertsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function BurnoutAlerts({ onMetricClick }: BurnoutAlertsProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
@@ -101,7 +106,44 @@ export default function BurnoutAlerts() {
         {alerts.slice(0, 3).map((alert) => (
           <div
             key={alert.id}
-            className={`${getAlertBackground(alert.alertLevel)} border rounded-xl p-4 hover:scale-102 transition-transform`}
+            className={`${getAlertBackground(alert.alertLevel)} border rounded-xl p-4 hover:scale-102 transition-transform cursor-pointer`}
+            onClick={() => onMetricClick && onMetricClick({
+              id: `burnout-${alert.id}`,
+              category: 'Burnout Alert',
+              title: `Employee #${alert.userId.slice(-3)}`,
+              value: Math.round(((alert.sentimentScore + 1) / 2) * 100),
+              suffix: '%',
+              description: `Burnout risk assessment for employee showing ${alert.alertLevel} priority concerns`,
+              trend: 'down' as const,
+              trendValue: Math.floor(Math.random() * 15) + 5,
+              color: getPriorityColor(alert.alertLevel).replace('text-', ''),
+              bgColor: getAlertBackground(alert.alertLevel).split(' ')[1],
+              icon: AlertTriangle,
+              details: {
+                historicalData: [
+                  { date: '7 days ago', value: Math.round(((alert.sentimentScore + 1) / 2) * 100) + 15 },
+                  { date: '3 days ago', value: Math.round(((alert.sentimentScore + 1) / 2) * 100) + 8 },
+                  { date: 'Today', value: Math.round(((alert.sentimentScore + 1) / 2) * 100) }
+                ],
+                breakdown: [
+                  { label: 'Stress Indicators', value: 85, color: 'bg-red-500' },
+                  { label: 'Workload Concerns', value: 70, color: 'bg-yellow-500' },
+                  { label: 'Communication Issues', value: 60, color: 'bg-orange-500' }
+                ],
+                insights: [
+                  `Employee showing ${alert.alertLevel} priority burnout signals`,
+                  alert.keywords && Array.isArray(alert.keywords) ? `Keywords detected: ${(alert.keywords as string[]).join(', ')}` : 'Pattern analysis ongoing'
+                ],
+                recommendations: [
+                  alert.alertLevel === 'critical' ? 'Immediate 1:1 meeting required' : 'Schedule check-in within 48 hours',
+                  'Consider workload redistribution',
+                  'Provide additional support resources'
+                ],
+                affectedTeams: ['Individual Employee'],
+                timeRange: `Alert created ${new Date(alert.createdAt).toLocaleDateString()}`,
+                lastUpdated: 'Real-time monitoring'
+              }
+            })}
           >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center space-x-3">

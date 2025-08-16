@@ -2,8 +2,13 @@ import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Smile, Users, AlertTriangle, BarChart3, TrendingUp, Activity, Heart } from "lucide-react";
 import { DashboardMetrics } from "@shared/schema";
+import { MetricDetail } from "./metric-detail-panel";
 
-export default function OverviewMetrics() {
+interface OverviewMetricsProps {
+  onMetricClick?: (metric: MetricDetail) => void;
+}
+
+export default function OverviewMetrics({ onMetricClick }: OverviewMetricsProps) {
   const { data: metrics, isLoading } = useQuery<DashboardMetrics>({
     queryKey: ["/api/dashboard/metrics"],
   });
@@ -42,7 +47,45 @@ export default function OverviewMetrics() {
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Overall Sentiment */}
-        <Card className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden">
+        <Card 
+          className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden cursor-pointer"
+          onClick={() => onMetricClick && onMetricClick({
+            id: 'overall-sentiment',
+            category: 'Executive Overview',
+            title: 'Overall Sentiment',
+            value: metrics.overallSentiment,
+            suffix: '%',
+            description: 'Company-wide employee sentiment analysis',
+            trend: 'up' as const,
+            trendValue: metrics.sentimentTrend,
+            color: 'text-sentiment-excellent',
+            bgColor: 'bg-sentiment-excellent/20',
+            icon: Smile,
+            details: {
+              historicalData: [
+                { date: 'Week 1', value: metrics.overallSentiment - 8 },
+                { date: 'Week 2', value: metrics.overallSentiment - 4 },
+                { date: 'Week 3', value: metrics.overallSentiment }
+              ],
+              breakdown: [
+                { label: 'Positive Sentiment', value: 70, color: 'bg-green-500' },
+                { label: 'Neutral Sentiment', value: 25, color: 'bg-yellow-500' },
+                { label: 'Negative Sentiment', value: 5, color: 'bg-red-500' }
+              ],
+              insights: [
+                'Overall company sentiment is trending positively',
+                'Engineering and Design teams show highest satisfaction'
+              ],
+              recommendations: [
+                'Continue current engagement initiatives',
+                'Focus on supporting lower-performing teams'
+              ],
+              affectedTeams: ['All Teams'],
+              timeRange: 'Last 30 days',
+              lastUpdated: 'Today, 2:30 PM'
+            }
+          })}
+        >
           <div className="absolute inset-0 bg-gradient-to-r from-sentiment-excellent/5 to-transparent"></div>
           <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
@@ -69,7 +112,45 @@ export default function OverviewMetrics() {
         </Card>
 
         {/* Active Employees */}
-        <Card className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden">
+        <Card 
+          className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden cursor-pointer"
+          onClick={() => onMetricClick && onMetricClick({
+            id: 'active-employees',
+            category: 'Executive Overview',
+            title: 'Active Employees',
+            value: metrics.activeEmployees,
+            suffix: '',
+            description: 'Number of employees actively monitored across channels',
+            trend: 'up' as const,
+            trendValue: 3,
+            color: 'text-primary-500',
+            bgColor: 'bg-primary-500/20',
+            icon: Users,
+            details: {
+              historicalData: [
+                { date: 'Week 1', value: metrics.activeEmployees - 5 },
+                { date: 'Week 2', value: metrics.activeEmployees - 2 },
+                { date: 'Week 3', value: metrics.activeEmployees }
+              ],
+              breakdown: [
+                { label: 'Engineering', value: 40, color: 'bg-blue-500' },
+                { label: 'Design', value: 25, color: 'bg-purple-500' },
+                { label: 'Sales', value: 35, color: 'bg-green-500' }
+              ],
+              insights: [
+                'Employee participation is increasing',
+                'All monitored employees are actively engaged'
+              ],
+              recommendations: [
+                'Continue encouraging participation',
+                'Expand monitoring to additional channels'
+              ],
+              affectedTeams: ['All Teams'],
+              timeRange: 'Last 30 days',
+              lastUpdated: 'Today, 2:30 PM'
+            }
+          })}
+        >
           <div className="absolute inset-0 bg-gradient-to-r from-primary-500/5 to-transparent"></div>
           <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
@@ -92,7 +173,45 @@ export default function OverviewMetrics() {
         </Card>
 
         {/* Burnout Alerts */}
-        <Card className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden">
+        <Card 
+          className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden cursor-pointer"
+          onClick={() => onMetricClick && onMetricClick({
+            id: 'burnout-alerts',
+            category: 'Executive Overview',
+            title: 'Burnout Alerts',
+            value: metrics.burnoutAlerts,
+            suffix: '',
+            description: 'Number of employees showing burnout risk indicators',
+            trend: 'down' as const,
+            trendValue: -2,
+            color: 'text-sentiment-poor',
+            bgColor: 'bg-sentiment-poor/20',
+            icon: AlertTriangle,
+            details: {
+              historicalData: [
+                { date: 'Week 1', value: metrics.burnoutAlerts + 3 },
+                { date: 'Week 2', value: metrics.burnoutAlerts + 1 },
+                { date: 'Week 3', value: metrics.burnoutAlerts }
+              ],
+              breakdown: [
+                { label: 'High Risk', value: 2, color: 'bg-red-500' },
+                { label: 'Medium Risk', value: 3, color: 'bg-yellow-500' },
+                { label: 'Monitoring', value: 8, color: 'bg-blue-500' }
+              ],
+              insights: [
+                'Burnout alerts decreasing - positive trend',
+                'Early intervention programs are effective'
+              ],
+              recommendations: [
+                'Continue burnout prevention initiatives',
+                'Provide additional support to high-risk individuals'
+              ],
+              affectedTeams: ['Engineering', 'Sales'],
+              timeRange: 'Last 30 days',
+              lastUpdated: 'Today, 2:30 PM'
+            }
+          })}
+        >
           <div className="absolute inset-0 bg-gradient-to-r from-sentiment-poor/5 to-transparent"></div>
           <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
@@ -118,7 +237,45 @@ export default function OverviewMetrics() {
         </Card>
 
         {/* Weekly Activity */}
-        <Card className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden">
+        <Card 
+          className="glass-dark rounded-2xl p-6 hover:scale-105 transition-all duration-300 border-0 relative overflow-hidden cursor-pointer"
+          onClick={() => onMetricClick && onMetricClick({
+            id: 'weekly-activity',
+            category: 'Executive Overview',
+            title: 'Weekly Activity',
+            value: Math.round(metrics.weeklyMessages / 100),
+            suffix: 'k messages',
+            description: 'Total messages analyzed for sentiment this week',
+            trend: 'up' as const,
+            trendValue: 15,
+            color: 'text-purple-500',
+            bgColor: 'bg-purple-500/20',
+            icon: BarChart3,
+            details: {
+              historicalData: [
+                { date: 'Week 1', value: Math.round((metrics.weeklyMessages - 500) / 100) },
+                { date: 'Week 2', value: Math.round((metrics.weeklyMessages - 200) / 100) },
+                { date: 'Week 3', value: Math.round(metrics.weeklyMessages / 100) }
+              ],
+              breakdown: [
+                { label: 'Slack Messages', value: 85, color: 'bg-purple-500' },
+                { label: 'Direct Messages', value: 10, color: 'bg-blue-500' },
+                { label: 'Channel Messages', value: 75, color: 'bg-green-500' }
+              ],
+              insights: [
+                'Message volume increasing steadily',
+                'Higher engagement across all channels'
+              ],
+              recommendations: [
+                'Monitor for communication overload',
+                'Ensure quality over quantity in communications'
+              ],
+              affectedTeams: ['All Teams'],
+              timeRange: 'Last 7 days',
+              lastUpdated: 'Today, 2:30 PM'
+            }
+          })}
+        >
           <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-transparent"></div>
           <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
