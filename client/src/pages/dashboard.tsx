@@ -1,0 +1,130 @@
+import { useEffect } from "react";
+import { useTheme } from "@/components/theme-provider";
+import { Moon, Sun, ChartLine, Settings, Cog } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import OverviewMetrics from "@/components/dashboard/overview-metrics";
+import TeamPulseHeatmap from "@/components/dashboard/team-pulse-heatmap";
+import SentimentTrends from "@/components/dashboard/sentiment-trends";
+import BurnoutAlerts from "@/components/dashboard/burnout-alerts";
+import SlackChannels from "@/components/dashboard/slack-channels";
+import ActionableInsights from "@/components/dashboard/actionable-insights";
+
+export default function Dashboard() {
+  const { theme, setTheme } = useTheme();
+
+  // WebSocket connection for real-time updates
+  useEffect(() => {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const wsUrl = `${protocol}//${window.location.host}/ws`;
+    
+    try {
+      const socket = new WebSocket(wsUrl);
+      
+      socket.onopen = () => {
+        console.log("Connected to WebSocket");
+      };
+      
+      socket.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        console.log("WebSocket message:", data);
+        // Handle real-time updates
+        if (data.type === 'dataUpdated') {
+          // Trigger data refresh
+          window.location.reload();
+        }
+      };
+      
+      socket.onclose = () => {
+        console.log("Disconnected from WebSocket");
+      };
+      
+      return () => {
+        socket.close();
+      };
+    } catch (error) {
+      console.error("WebSocket connection failed:", error);
+    }
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      {/* Theme Toggle */}
+      <div className="fixed top-4 right-4 z-50">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="glass-dark rounded-full p-3 text-white hover:scale-110 transition-all duration-200 dark:glass-dark light:glass"
+        >
+          {theme === "dark" ? (
+            <Moon className="h-5 w-5" />
+          ) : (
+            <Sun className="h-5 w-5" />
+          )}
+        </Button>
+      </div>
+
+      {/* Header */}
+      <header className="glass-dark border-b border-white/10 dark:border-white/10 light:border-black/10 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="bg-gradient-to-r from-primary-500 to-purple-500 p-2 rounded-xl">
+                <ChartLine className="text-white text-xl h-6 w-6" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-white dark:text-white light:text-gray-900">
+                  Pulse Dashboard
+                </h1>
+                <p className="text-gray-300 dark:text-gray-300 light:text-gray-600 text-sm">
+                  Employee Engagement Analytics
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <div className="glass rounded-full px-4 py-2 flex items-center space-x-2">
+                <div className="w-2 h-2 bg-sentiment-excellent rounded-full animate-pulse"></div>
+                <span className="text-white dark:text-white light:text-gray-900 text-sm">
+                  Live Updates
+                </span>
+              </div>
+              <Button
+                variant="ghost"
+                className="glass-dark rounded-lg px-4 py-2 text-white dark:text-white light:text-gray-900 hover:scale-105 transition-transform"
+              >
+                <Cog className="mr-2 h-4 w-4" />
+                Settings
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+        {/* Overview Metrics */}
+        <OverviewMetrics />
+
+        {/* Team Pulse Heatmap */}
+        <TeamPulseHeatmap />
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Sentiment Trends */}
+          <SentimentTrends />
+
+          {/* Burnout Alerts */}
+          <BurnoutAlerts />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Slack Channels */}
+          <SlackChannels />
+
+          {/* Actionable Insights */}
+          <div className="lg:col-span-2">
+            <ActionableInsights />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
