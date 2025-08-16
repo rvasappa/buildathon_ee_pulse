@@ -2,6 +2,10 @@
 
 A real-time team sentiment monitoring system that analyzes Slack conversations to track team morale, identify burnout risks, and provide actionable insights for better people management.
 
+> **🚀 Live Demo**: Experience the dashboard at [https://ee-pulse-raghuram002.replit.app](https://ee-pulse-raghuram002.replit.app)
+
+> **💻 Built with Replit**: This application was developed using [Replit](https://replit.com), leveraging its powerful cloud development environment for rapid prototyping and deployment.
+
 ## 🎯 What This App Does
 
 This dashboard automatically monitors your team's Slack conversations and uses advanced sentiment analysis to:
@@ -106,6 +110,32 @@ graph TD
 - Admin permissions to create Slack apps
 - Management approval for conversation monitoring (ensure compliance with company policies)
 
+## 🌐 Live Deployment
+
+This application is deployed and accessible at:
+**[https://ee-pulse-raghuram002.replit.app](https://ee-pulse-raghuram002.replit.app)**
+
+### Deployment Details
+- **Platform**: [Replit](https://replit.com) - Cloud development and hosting platform
+- **Environment**: Production-ready deployment with automatic scaling
+- **Uptime**: 24/7 availability with Replit's infrastructure
+- **Updates**: Continuous deployment from the main branch
+
+### Accessing the Live Demo
+1. Visit [https://ee-pulse-raghuram002.replit.app](https://ee-pulse-raghuram002.replit.app)
+2. Explore the dashboard interface and sample data
+3. Navigate through different sections to see real-time metrics
+4. Test the interactive features and responsive design
+
+### Development Environment
+This project was built using **Replit**, which provided:
+- **Instant Development**: Zero-setup cloud development environment
+- **Real-time Collaboration**: Multiple developers can work simultaneously
+- **Integrated Deployment**: Seamless transition from development to production
+- **Full-Stack Support**: Complete TypeScript, React, and Node.js environment
+- **Database Integration**: Built-in PostgreSQL database support
+- **Version Control**: Integrated Git workflow with GitHub synchronization
+
 ### Setup Process
 
 1. **Create Slack App**
@@ -186,6 +216,12 @@ graph TD
 - **Continuous Improvement**: Use dashboard insights to refine management approaches
 
 ## 🛠 Technical Architecture
+
+### Deployment Platform
+- **Replit Cloud**: Hosted on Replit's scalable cloud infrastructure
+- **Zero-Config Deployment**: Automatic build and deployment pipeline
+- **Environment Management**: Seamless handling of development and production environments
+- **Real-time Collaboration**: Built using Replit's collaborative development tools
 
 ### Backend Services
 - **Express.js API**: Handles all business logic and external integrations
